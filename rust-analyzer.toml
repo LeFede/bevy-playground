@@ -1,0 +1,22 @@
+# Configuración específica para rust-analyzer
+
+[cargo]
+allFeatures = false
+features = ["dynamic_linking"]
+
+[checkOnSave]
+command = "check"
+allFeatures = false
+
+[procMacro]
+enable = false
+
+[completion]
+postfix.enable = false
+
+[imports]
+granularity.group = "module"
+prefix = "self"
+
+[diagnostics]
+disabled = ["unresolved-proc-macro"]

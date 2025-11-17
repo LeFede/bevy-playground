@@ -1,0 +1,38 @@
+[package]
+name = "playground"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = { version = "0.16.1", features = [
+    "bevy_dev_tools",
+    "embedded_watcher",
+    "file_watcher",
+    "multi_threaded",
+] }
+colored = "2.1"
+
+# Optimizaciones para producción
+[profile.dev]
+opt-level = 1              # Algo de optimización para desarrollo
+debug = true               # Info de debug para desarrollo
+overflow-checks = true     # Checks de overflow habilitados
+incremental = true         # Compilación incremental
+
+[profile.dev.package."*"]
+opt-level = 3              # Optimizar dependencias al máximo
+debug = false              # Sin debug en dependencias
+
+# Perfil para testing con optimización
+[profile.test]
+opt-level = 2
+debug = true
+codegen-units = 16
+
+# Perfil release altamente optimizado para producción
+[profile.release]
+lto = "fat"                # Link-time optimization completa
+codegen-units = 1          # Una sola unidad para máxima optimización
+strip = true               # Remover símbolos de debug
+opt-level = 3              # Máxima optimización
+panic = "abort"            # Abortar en lugar de unwind para menor tamaño

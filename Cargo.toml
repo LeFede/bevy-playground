@@ -1,0 +1,49 @@
+[package]
+name = "playground"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = { version = "0.16.1", features = [
+    "dynamic_linking",     # Solo para desarrollo rápido
+    "bevy_dev_tools",
+    "embedded_watcher",
+    "file_watcher",
+    "multi_threaded",
+] }
+colored = "2.1"
+
+# Optimizaciones extremas para desarrollo
+[profile.dev]
+opt-level = 0              # Sin optimización para compilación más rápida
+debug = 0                  # Sin info de debug para acelerar linking
+overflow-checks = false    # Sin checks de overflow
+incremental = true         # Compilación incremental
+codegen-units = 256        # Máxima paralelización
+
+[profile.dev.package."*"]
+opt-level = 3              # Optimizar dependencias al máximo
+debug = false              # Sin debug en dependencias
+
+# Perfil ultra-rápido para iteración
+[profile.fast]
+inherits = "dev"
+opt-level = 0
+lto = false
+debug = false
+codegen-units = 256
+incremental = true
+overflow-checks = false
+
+# Perfil para testing con algo de optimización
+[profile.test]
+opt-level = 1
+debug = true
+codegen-units = 256
+
+# Perfil release optimizado
+[profile.release]
+lto = "thin"               
+codegen-units = 1          
+strip = true               
+opt-level = 3
